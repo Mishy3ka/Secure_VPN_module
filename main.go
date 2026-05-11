@@ -11,7 +11,7 @@ import (
 	"secure_module/middleware"
 )
 
-func main(){
+func main() {
 	err := database.Connect()
 	if err != nil {
 		fmt.Println("Error to connect db:", err)
@@ -21,10 +21,12 @@ func main(){
 	defer database.Conn.Close(context.Background())
 	fmt.Println("Connection to database success!")
 
+	http.HandleFunc("/login", handlers.CheckLoginHandler)
 	http.HandleFunc("/peers", middleware.MiddlewareCheckToken(handlers.NavigatePeersHandler))
 	http.HandleFunc("/events", middleware.MiddlewareCheckToken(handlers.GetEventsHandler))
-	http.HandleFunc("/login", handlers.CheckLoginHandler)
-	
+	http.HandleFunc("/sessions", middleware.MiddlewareCheckToken(handlers.GetSessionsHandler))
+	http.HandleFunc("/system-status", middleware.MiddlewareCheckToken(handlers.GetSystemStatus))
+
 	fmt.Println("Server is listening...")
 	http.ListenAndServe(":8080", nil)
 
