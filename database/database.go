@@ -5,16 +5,20 @@ import (
 	"fmt"
 	"secure_module/config"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-var Conn *pgx.Conn
+var Conn *pgxpool.Pool
 
 func Connect() error {
-	var err error
-	Conn, err = pgx.Connect(context.Background(), config.DatabaseUrl)
-	return err
+    pool, err := pgxpool.New(context.Background(), config.DatabaseUrl)
+    if err != nil {
+        return err
+    }
+    Conn = pool
+    return nil
 }
+
 func LogEvent(admin int, event_type string, details string) {
 	_, err := Conn.Exec(context.Background(), "INSERT INTO system_events (admin_id, event_type, details, created_at) VALUES ($1, $2, $3, NOW())", admin, event_type, details)
 	if err != nil {

@@ -45,8 +45,7 @@ func AddPeerHandler(w http.ResponseWriter, r *http.Request){
 	fmt.Fprintf(w, "Peer:\nname:%s\npublic_key:%s\nHas saved!", p.Name, p.Allowed_ip)
 	fmt.Println("Peer has saved!")
 
-	database.LogEvent(1, "Add peer", fmt.Sprintf("Added peer: %s", p.Name))
-
+	database.LogEvent(1, "add_peer", fmt.Sprintf("Added peer: %s", p.Name))
 
 }
 //функция отправки пиров
@@ -104,7 +103,7 @@ func deletePeerHandler(w http.ResponseWriter, r *http.Request){
 	fmt.Println("Peer has deleted!")
 	fmt.Fprint(w, "Peer has deleted!")
 
-	database.LogEvent(1, "Delete_peer", fmt.Sprintf("Deleted peer with id: %d", peer.Id))
+	database.LogEvent(1, "delete_peer", fmt.Sprintf("Deleted peer with id: %d", peer.Id))
 }
 
 func updatePeerhandler(w http.ResponseWriter, r *http.Request){

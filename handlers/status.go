@@ -65,5 +65,4 @@ func GetSystemStatus(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	fmt.Println("System status has sent!")
 }

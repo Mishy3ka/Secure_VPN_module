@@ -1,7 +1,6 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"net/http"
 	"os"
@@ -18,7 +17,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	defer database.Conn.Close(context.Background())
+	defer database.Conn.Close()
 	fmt.Println("Connection to database success!")
 
 	http.HandleFunc("/login", handlers.CheckLoginHandler)

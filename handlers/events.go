@@ -37,6 +37,4 @@ func GetEventsHandler(w http.ResponseWriter, r *http.Request){
 			fmt.Println("Error to encode json file events:", err)
 			return
 		}
-
-		fmt.Println("Events has sent!")
 }
