@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"github.com/golang-jwt/jwt/v5"
 	"github.com/jackc/pgx/v5"
+	"golang.org/x/crypto/bcrypt"
 	"secure_module/models"
 	"secure_module/database"
 	"secure_module/config"
@@ -25,8 +26,9 @@ func CheckLoginHandler(w http.ResponseWriter, r *http.Request){
 	}
 
 	var admin_id int
+	var password_hash string
 
-	err = database.Conn.QueryRow(context.Background(), "SELECT id FROM admins WHERE username = $1 AND password_hash = $2", admin.Username, admin.Password).Scan(&admin_id)
+	err = database.Conn.QueryRow(context.Background(), "SELECT id, password_hash FROM admins WHERE username = $1", admin.Username).Scan(&admin_id, &password_hash)
 	
 	if err == pgx.ErrNoRows{
 		http.Error(w, "Wrong login or password", http.StatusUnauthorized)
@@ -35,6 +37,12 @@ func CheckLoginHandler(w http.ResponseWriter, r *http.Request){
 
 	if err != nil {
 		fmt.Println("Error to get data from db:", err)
+		return
+	}
+
+	err = bcrypt.CompareHashAndPassword([]byte(password_hash), []byte(admin.Password))
+	if err != nil {
+		http.Error(w, "Wrong login or password", http.StatusUnauthorized)
 		return
 	}
 
