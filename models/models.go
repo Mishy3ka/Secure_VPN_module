@@ -53,3 +53,14 @@ type SystemStatus struct {
 	DiskPercentUsage float64 `json:"disk_percent_usage"` // Сколько занято места на диске в процентах
 	Uptime           uint64  `json:"uptime"`             // Время работы системы
 } // 8
+
+
+type PeerStats struct {
+    PublicKey      string `json:"public_key"`
+    Endpoint       string `json:"endpoint"`
+    AllowedIps     string `json:"allowed_ips"`
+    BytesReceived  int64  `json:"bytes_received"`
+    BytesSent      int64  `json:"bytes_sent"`
+    IsOnline       bool   `json:"is_online"`
+	LastHandshake  int64  `json:"last_handshake"`
+}
